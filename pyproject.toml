@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kvcrl"
+version = "0.1.0"
+description = "CPU-first research scaffold for joint RL and learnable KV cache compression with Dynamic Memory Compression."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = [
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+  "torch>=2.6",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+]
+
+[project.scripts]
+kvcrl-warmstart = "kvcrl.train.warm_start:main"
+kvcrl-ppo = "kvcrl.rl.ppo_dmc:main"
+kvcrl-eval-ppl = "kvcrl.eval.eval_ppl:main"
+kvcrl-eval-long = "kvcrl.eval.eval_long_context:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kvcrl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+  "gpu: requires at least one CUDA device",
+  "multi_gpu: requires at least two CUDA devices",
+]

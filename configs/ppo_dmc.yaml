@@ -1,0 +1,32 @@
+seed: 11
+device: cpu
+output_dir: outputs/ppo
+model:
+  vocab_size: 259
+  d_model: 128
+  n_heads: 4
+  n_layers: 3
+  d_ff: 256
+  max_seq_len: 256
+  dropout: 0.0
+  dmc_window_size: 8
+  dmc_init_val: 5.0
+  dmc_temp: 0.5
+rl:
+  steps: 20
+  rollout_batch_size: 8
+  ppo_epochs: 2
+  mini_batch_size: 4
+  prompt_bytes: 48
+  answer_bytes: 4
+  max_new_tokens: 4
+  lr: 0.0002
+  clip_ratio: 0.2
+  kl_coef: 0.02
+  entropy_coef: 0.001
+  reward_scale: 1.0
+  cost_coef: 0.0
+  use_lagrangian: true
+  budget: 0.7
+  dual_lr: 0.05
+  log_every: 5
